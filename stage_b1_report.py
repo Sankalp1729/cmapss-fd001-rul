@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib.metadata as metadata
 import json
+import math
 import platform
 import sys
 from datetime import datetime, timezone
@@ -15,6 +16,7 @@ import pandas as pd
 matplotlib.use("Agg")
 
 from matplotlib import pyplot as plt  # noqa: E402
+from matplotlib.ticker import StrMethodFormatter  # noqa: E402
 
 DATASETS = ("FD001", "FD002", "FD003", "FD004")
 MODELS = {
@@ -68,7 +70,7 @@ def plot_engines(test_rows, output, penalty):
                          "axes.labelcolor": "#27374b", "axes.edgecolor": "#ccd5de",
                          "xtick.color": "#38495b", "ytick.color": "#38495b"})
     figure, panels = plt.subplots(2, 2, figsize=(12, 7.4))
-    figure.subplots_adjust(left=.085, right=.98, bottom=.095, top=.82, wspace=.24, hspace=.38)
+    figure.subplots_adjust(left=.105 if penalty else .085, right=.98, bottom=.095, top=.82, wspace=.24, hspace=.38)
     for axis, (dataset, rows) in zip(panels.flat, test_rows.items(), strict=True):
         cohort = "retrospective" if dataset == "FD001" else "fresh holdout"
         axis.set_title(f"{dataset}  |  {rows.engine.nunique()} engines  ·  {cohort}", loc="left",
@@ -80,7 +82,10 @@ def plot_engines(test_rows, output, penalty):
             axis.set_xlabel("Official test engine ID")
             axis.set_ylabel("PHM08 penalty (symlog)")
             axis.set_yscale("symlog", linthresh=1)
-            axis.set_ylim(bottom=-.05)
+            decades = max(1, math.ceil(math.log10(max(1, rows.phm08_penalty.max()))))
+            axis.set_yticks([0] + [10 ** power for power in range(decades + 1)])
+            axis.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+            axis.set_ylim(-.025, 10 ** decades * 1.05)
         else:
             axis.set_xlabel("True remaining life (cycles)")
             axis.set_ylabel("Predicted minus true RUL (cycles)")
@@ -150,6 +155,7 @@ def main():
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "command": [Path(sys.executable).name, *sys.orig_argv[1:]],
         "fit_git_commits": sorted({report["provenance"]["git_commit"] for report in reports.values()}),
+        "report_script_sha256": digest(Path(__file__)),
         "protocol_sha256": digest(args.protocol),
         "python": sys.version, "platform": platform.platform(),
         "packages": {name: metadata.version(name) for name in ("matplotlib", "numpy", "pandas")},

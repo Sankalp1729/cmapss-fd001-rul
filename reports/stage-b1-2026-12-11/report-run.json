@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-12-11T17:22:11.809295+00:00",
+  "command": [
+    "python.exe",
+    "stage_b1_report.py",
+    "--run",
+    "runtime/stage-b1-2026-12-11_222721",
+    "--output",
+    "reports/stage-b1-2026-12-11"
+  ],
+  "fit_git_commits": [
+    "3f304ef3065ba67aaf054a399cdccebb66ab1c30",
+    "9746559316ca9062f1252aa8fa3022ff02b15a24"
+  ],
+  "report_script_sha256": "814d2b9e27976aa1b57ad7a8b6d8af49020958b02410825f884e9eb938fefa05",
+  "protocol_sha256": "aa423edbeae45992ffecda0385c6090d79ddfea55444b5248b29752af25e33b7",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "matplotlib": "3.8.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  },
+  "cohort_run_receipt_sha256": {
+    "FD001": "b6f56a6597d6d3c8631c4b4932f072fe63b149dee66fc07849c9b2558bf38bb2",
+    "FD002": "a58f3ee1cdf94db8f15f88e45d619078bc988bd70cf6b1e57224344ad9fdcec4",
+    "FD003": "366a43597750d6163aae9745817fb0be2b76ce397f1934b832ff3fc383001796",
+    "FD004": "9fdc36d4fd506e0321c4751c941517e164fd89e51e5d264fdc33c9f7eeca9bd4"
+  },
+  "report_file_sha256": {
+    "engine-errors.png": "8a6a52a815ca9b5679d1d26c0e7f2f030161a29a93f21c98a7f88ee5df1fc5db",
+    "per-seed-metrics.csv": "23e7e7105092ad385527f57ba1c40fd8798c138201f74b5bcd17a844e4e8134d",
+    "phm08-penalties.png": "0a72b2ab6bb0561ee1971dca6d41c5471f0a15cf282d1056e3f26dba4d3d1f18",
+    "simulated-cost-sweep.csv": "5907e776ab2b0bb00835756d510b14c71d34eb1f662a922d749ca88405bfc290",
+    "summary.json": "8b5a42e54b6db27439d5e68d824978bf8e4c6060cf91a197e8bb0cd566b3064c"
+  }
+}

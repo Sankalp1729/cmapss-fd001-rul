@@ -1,0 +1,1400 @@
+{
+  "FD001": {
+    "provenance": {
+      "dataset": "FD001",
+      "status": "retrospective",
+      "simulated_engines": true,
+      "command": [
+        "python.exe",
+        "stage_b1.py",
+        "--dataset",
+        "FD001",
+        "--output",
+        "runtime/stage-b1-2026-12-11_222721/FD001"
+      ],
+      "git_commit": "3f304ef3065ba67aaf054a399cdccebb66ab1c30",
+      "started_at_utc": "2026-12-11T16:57:36.452136+00:00",
+      "protocol": {
+        "path": "protocols/stage-b1-v2.json",
+        "commit": "83c4101e183c8933ddfeda891655d9d320ccfc53",
+        "sha256": "aa423edbeae45992ffecda0385c6090d79ddfea55444b5248b29752af25e33b7"
+      },
+      "input": {
+        "archive_url": "https://data.nasa.gov/docs/legacy/CMAPSSData.zip",
+        "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+        "member_sha256": {
+          "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+          "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+          "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+        }
+      },
+      "seeds": {
+        "model": [
+          42,
+          7,
+          19,
+          37,
+          73,
+          101,
+          123,
+          202,
+          314,
+          1729
+        ],
+        "split": 42,
+        "calibration": 942,
+        "conditions": 42,
+        "bootstrap": 6172
+      },
+      "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "logical_cpus": 8,
+        "lock_path": "requirements-lock.txt",
+        "lock_sha256": "1d7ea52a23141a216ac1c9dda9e8165e921cbcbbe2fcc318e78167e5b4730445",
+        "packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.3.2",
+          "torch": "2.2.2",
+          "xgboost": "2.0.1",
+          "threadpoolctl": "3.6.0"
+        }
+      }
+    },
+    "cohort": {
+      "development_source_engines": 100,
+      "test_engines": 100,
+      "conditions": 1,
+      "fault_modes": 1,
+      "status": "retrospective"
+    },
+    "split_counts": {
+      "development": 60,
+      "validation": 20,
+      "calibration": 20
+    },
+    "per_seed_summary": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": {
+          "mean": 35.75912470964579,
+          "sample_sd": null
+        },
+        "mae_cycles": {
+          "mean": 29.72,
+          "sample_sd": null
+        },
+        "nasa_phm08_score": {
+          "mean": 6863.562241727369,
+          "sample_sd": null
+        }
+      },
+      "xgboost": {
+        "rmse_cycles": {
+          "mean": 15.774065533374156,
+          "sample_sd": 0.18826864409764413
+        },
+        "mae_cycles": {
+          "mean": 11.899776842355728,
+          "sample_sd": 0.2258237455131387
+        },
+        "nasa_phm08_score": {
+          "mean": 390.080150884829,
+          "sample_sd": 11.363789605668002
+        }
+      },
+      "gru": {
+        "rmse_cycles": {
+          "mean": 15.295465935974724,
+          "sample_sd": 0.4693980442469832
+        },
+        "mae_cycles": {
+          "mean": 11.381617668867111,
+          "sample_sd": 0.3538998333120829
+        },
+        "nasa_phm08_score": {
+          "mean": 354.64927353863663,
+          "sample_sd": 33.2709605308279
+        }
+      }
+    },
+    "ensemble_metrics": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": 35.75912470964579,
+        "mae_cycles": 29.72,
+        "nasa_phm08_score": 6863.562241727369
+      },
+      "xgboost": {
+        "rmse_cycles": 15.70473625972249,
+        "mae_cycles": 11.852329007387162,
+        "nasa_phm08_score": 385.20581002085373
+      },
+      "gru": {
+        "rmse_cycles": 14.785855389620929,
+        "mae_cycles": 10.841425837278367,
+        "nasa_phm08_score": 317.74321988324095
+      }
+    },
+    "paired_gru_minus_xgboost": {
+      "rmse_cycles": {
+        "gru_minus_xgboost": -0.4785995973994314,
+        "lower": -2.4146330372191294,
+        "upper": 1.4722798389985485,
+        "includes_zero": true
+      },
+      "nasa_phm08_score": {
+        "gru_minus_xgboost": -35.43087734619237,
+        "lower": -161.119146290833,
+        "upper": 96.23568266425336,
+        "includes_zero": true
+      }
+    },
+    "conformal_coverage_target": 0.9,
+    "intervals": {
+      "age_conditioned_baseline": {
+        "calibrated_radius_cycles": 55.0,
+        "covered": 90,
+        "total": 100,
+        "empirical_coverage": 0.9,
+        "mean_width_cycles": 105.34
+      },
+      "xgboost": {
+        "calibrated_radius_cycles": 24.62649002075196,
+        "covered": 88,
+        "total": 100,
+        "empirical_coverage": 0.88,
+        "mean_width_cycles": 47.253754022359864
+      },
+      "gru": {
+        "calibrated_radius_cycles": 29.137068939208987,
+        "covered": 93,
+        "total": 100,
+        "empirical_coverage": 0.93,
+        "mean_width_cycles": 55.61702670407295
+      }
+    },
+    "simulated_replacement": {
+      "imminent_test_engines": 16,
+      "lowest_ensemble_rmse_model": "gru",
+      "sweep": [
+        {
+          "late_to_early_ratio": 2,
+          "risk_cutoff": 0.3333333333333333,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 24,
+              "early_replacements": 15,
+              "missed_imminent": 7,
+              "cost": 29,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 18
+            },
+            "xgboost": {
+              "replace_now": 22,
+              "early_replacements": 6,
+              "missed_imminent": 0,
+              "cost": 6,
+              "cost_minus_age_baseline": -23,
+              "cost_minus_best_rmse_model": -5
+            },
+            "gru": {
+              "replace_now": 27,
+              "early_replacements": 11,
+              "missed_imminent": 0,
+              "cost": 11,
+              "cost_minus_age_baseline": -18,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 5,
+          "risk_cutoff": 0.16666666666666666,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 50,
+              "early_replacements": 36,
+              "missed_imminent": 2,
+              "cost": 46,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 35
+            },
+            "xgboost": {
+              "replace_now": 26,
+              "early_replacements": 10,
+              "missed_imminent": 0,
+              "cost": 10,
+              "cost_minus_age_baseline": -36,
+              "cost_minus_best_rmse_model": -1
+            },
+            "gru": {
+              "replace_now": 27,
+              "early_replacements": 11,
+              "missed_imminent": 0,
+              "cost": 11,
+              "cost_minus_age_baseline": -35,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 10,
+          "risk_cutoff": 0.09090909090909091,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 56,
+              "early_replacements": 42,
+              "missed_imminent": 2,
+              "cost": 62,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 48
+            },
+            "xgboost": {
+              "replace_now": 30,
+              "early_replacements": 14,
+              "missed_imminent": 0,
+              "cost": 14,
+              "cost_minus_age_baseline": -48,
+              "cost_minus_best_rmse_model": 0
+            },
+            "gru": {
+              "replace_now": 30,
+              "early_replacements": 14,
+              "missed_imminent": 0,
+              "cost": 14,
+              "cost_minus_age_baseline": -48,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost",
+            "gru"
+          ]
+        },
+        {
+          "late_to_early_ratio": 20,
+          "risk_cutoff": 0.047619047619047616,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 67,
+              "early_replacements": 51,
+              "missed_imminent": 0,
+              "cost": 51,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 35
+            },
+            "xgboost": {
+              "replace_now": 31,
+              "early_replacements": 15,
+              "missed_imminent": 0,
+              "cost": 15,
+              "cost_minus_age_baseline": -36,
+              "cost_minus_best_rmse_model": -1
+            },
+            "gru": {
+              "replace_now": 32,
+              "early_replacements": 16,
+              "missed_imminent": 0,
+              "cost": 16,
+              "cost_minus_age_baseline": -35,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 50,
+          "risk_cutoff": 0.0196078431372549,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 67,
+              "early_replacements": 51,
+              "missed_imminent": 0,
+              "cost": 51,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 35
+            },
+            "xgboost": {
+              "replace_now": 31,
+              "early_replacements": 15,
+              "missed_imminent": 0,
+              "cost": 15,
+              "cost_minus_age_baseline": -36,
+              "cost_minus_best_rmse_model": -1
+            },
+            "gru": {
+              "replace_now": 32,
+              "early_replacements": 16,
+              "missed_imminent": 0,
+              "cost": 16,
+              "cost_minus_age_baseline": -35,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        }
+      ]
+    }
+  },
+  "FD002": {
+    "provenance": {
+      "dataset": "FD002",
+      "status": "fresh",
+      "simulated_engines": true,
+      "command": [
+        "python.exe",
+        "stage_b1.py",
+        "--dataset",
+        "FD002",
+        "--output",
+        "runtime/stage-b1-2026-12-11_222721/FD002"
+      ],
+      "git_commit": "9746559316ca9062f1252aa8fa3022ff02b15a24",
+      "started_at_utc": "2026-12-11T17:03:00.245103+00:00",
+      "protocol": {
+        "path": "protocols/stage-b1-v2.json",
+        "commit": "83c4101e183c8933ddfeda891655d9d320ccfc53",
+        "sha256": "aa423edbeae45992ffecda0385c6090d79ddfea55444b5248b29752af25e33b7"
+      },
+      "input": {
+        "archive_url": "https://data.nasa.gov/docs/legacy/CMAPSSData.zip",
+        "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+        "member_sha256": {
+          "train_FD002.txt": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+          "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+          "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+        }
+      },
+      "seeds": {
+        "model": [
+          42,
+          7,
+          19,
+          37,
+          73,
+          101,
+          123,
+          202,
+          314,
+          1729
+        ],
+        "split": 42,
+        "calibration": 942,
+        "conditions": 42,
+        "bootstrap": 6172
+      },
+      "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "logical_cpus": 8,
+        "lock_path": "requirements-lock.txt",
+        "lock_sha256": "1d7ea52a23141a216ac1c9dda9e8165e921cbcbbe2fcc318e78167e5b4730445",
+        "packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.3.2",
+          "torch": "2.2.2",
+          "xgboost": "2.0.1",
+          "threadpoolctl": "3.6.0"
+        }
+      }
+    },
+    "cohort": {
+      "development_source_engines": 260,
+      "test_engines": 259,
+      "conditions": 6,
+      "fault_modes": 1,
+      "status": "fresh"
+    },
+    "split_counts": {
+      "development": 156,
+      "validation": 52,
+      "calibration": 52
+    },
+    "per_seed_summary": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": {
+          "mean": 38.064502763813564,
+          "sample_sd": null
+        },
+        "mae_cycles": {
+          "mean": 30.812741312741313,
+          "sample_sd": null
+        },
+        "nasa_phm08_score": {
+          "mean": 69134.99092316898,
+          "sample_sd": null
+        }
+      },
+      "xgboost": {
+        "rmse_cycles": {
+          "mean": 27.51305002125097,
+          "sample_sd": 0.08861787600292262
+        },
+        "mae_cycles": {
+          "mean": 18.740869396809906,
+          "sample_sd": 0.05601955940508943
+        },
+        "nasa_phm08_score": {
+          "mean": 11092.883424662188,
+          "sample_sd": 397.7432381184186
+        }
+      },
+      "gru": {
+        "rmse_cycles": {
+          "mean": 26.72495559324876,
+          "sample_sd": 0.4254764777010731
+        },
+        "mae_cycles": {
+          "mean": 17.81199702722916,
+          "sample_sd": 0.263797556371448
+        },
+        "nasa_phm08_score": {
+          "mean": 8139.650019505687,
+          "sample_sd": 1021.3666175931413
+        }
+      }
+    },
+    "ensemble_metrics": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": 38.064502763813564,
+        "mae_cycles": 30.812741312741313,
+        "nasa_phm08_score": 69134.99092316898
+      },
+      "xgboost": {
+        "rmse_cycles": 27.484536191453234,
+        "mae_cycles": 18.693388311375063,
+        "nasa_phm08_score": 11045.42839886384
+      },
+      "gru": {
+        "rmse_cycles": 26.442226092543244,
+        "mae_cycles": 17.294153986600833,
+        "nasa_phm08_score": 7761.927793688578
+      }
+    },
+    "paired_gru_minus_xgboost": {
+      "rmse_cycles": {
+        "gru_minus_xgboost": -0.7880944280022035,
+        "lower": -1.99179605153112,
+        "upper": 0.35939110560311877,
+        "includes_zero": true
+      },
+      "nasa_phm08_score": {
+        "gru_minus_xgboost": -2953.233405156501,
+        "lower": -8661.563864960452,
+        "upper": 738.7248792703513,
+        "includes_zero": true
+      }
+    },
+    "conformal_coverage_target": 0.9,
+    "intervals": {
+      "age_conditioned_baseline": {
+        "calibrated_radius_cycles": 50.5,
+        "covered": 216,
+        "total": 259,
+        "empirical_coverage": 0.833976833976834,
+        "mean_width_cycles": 94.76640926640927
+      },
+      "xgboost": {
+        "calibrated_radius_cycles": 37.129486846923825,
+        "covered": 224,
+        "total": 259,
+        "empirical_coverage": 0.8648648648648649,
+        "mean_width_cycles": 68.78847833296508
+      },
+      "gru": {
+        "calibrated_radius_cycles": 29.840755462646484,
+        "covered": 208,
+        "total": 259,
+        "empirical_coverage": 0.803088803088803,
+        "mean_width_cycles": 55.65606183431554
+      }
+    },
+    "simulated_replacement": {
+      "imminent_test_engines": 53,
+      "lowest_ensemble_rmse_model": "gru",
+      "sweep": [
+        {
+          "late_to_early_ratio": 2,
+          "risk_cutoff": 0.3333333333333333,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 65,
+              "early_replacements": 37,
+              "missed_imminent": 25,
+              "cost": 87,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 77
+            },
+            "xgboost": {
+              "replace_now": 59,
+              "early_replacements": 7,
+              "missed_imminent": 1,
+              "cost": 9,
+              "cost_minus_age_baseline": -78,
+              "cost_minus_best_rmse_model": -1
+            },
+            "gru": {
+              "replace_now": 60,
+              "early_replacements": 8,
+              "missed_imminent": 1,
+              "cost": 10,
+              "cost_minus_age_baseline": -77,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 5,
+          "risk_cutoff": 0.16666666666666666,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 111,
+              "early_replacements": 64,
+              "missed_imminent": 6,
+              "cost": 94,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 73
+            },
+            "xgboost": {
+              "replace_now": 62,
+              "early_replacements": 9,
+              "missed_imminent": 0,
+              "cost": 9,
+              "cost_minus_age_baseline": -85,
+              "cost_minus_best_rmse_model": -12
+            },
+            "gru": {
+              "replace_now": 74,
+              "early_replacements": 21,
+              "missed_imminent": 0,
+              "cost": 21,
+              "cost_minus_age_baseline": -73,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 10,
+          "risk_cutoff": 0.09090909090909091,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 126,
+              "early_replacements": 78,
+              "missed_imminent": 5,
+              "cost": 128,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 95
+            },
+            "xgboost": {
+              "replace_now": 68,
+              "early_replacements": 15,
+              "missed_imminent": 0,
+              "cost": 15,
+              "cost_minus_age_baseline": -113,
+              "cost_minus_best_rmse_model": -18
+            },
+            "gru": {
+              "replace_now": 86,
+              "early_replacements": 33,
+              "missed_imminent": 0,
+              "cost": 33,
+              "cost_minus_age_baseline": -95,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 20,
+          "risk_cutoff": 0.047619047619047616,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 137,
+              "early_replacements": 86,
+              "missed_imminent": 2,
+              "cost": 126,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 90
+            },
+            "xgboost": {
+              "replace_now": 80,
+              "early_replacements": 27,
+              "missed_imminent": 0,
+              "cost": 27,
+              "cost_minus_age_baseline": -99,
+              "cost_minus_best_rmse_model": -9
+            },
+            "gru": {
+              "replace_now": 89,
+              "early_replacements": 36,
+              "missed_imminent": 0,
+              "cost": 36,
+              "cost_minus_age_baseline": -90,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 50,
+          "risk_cutoff": 0.0196078431372549,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 155,
+              "early_replacements": 102,
+              "missed_imminent": 0,
+              "cost": 102,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 59
+            },
+            "xgboost": {
+              "replace_now": 89,
+              "early_replacements": 36,
+              "missed_imminent": 0,
+              "cost": 36,
+              "cost_minus_age_baseline": -66,
+              "cost_minus_best_rmse_model": -7
+            },
+            "gru": {
+              "replace_now": 96,
+              "early_replacements": 43,
+              "missed_imminent": 0,
+              "cost": 43,
+              "cost_minus_age_baseline": -59,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        }
+      ]
+    }
+  },
+  "FD003": {
+    "provenance": {
+      "dataset": "FD003",
+      "status": "fresh",
+      "simulated_engines": true,
+      "command": [
+        "python.exe",
+        "stage_b1.py",
+        "--dataset",
+        "FD003",
+        "--output",
+        "runtime/stage-b1-2026-12-11_222721/FD003"
+      ],
+      "git_commit": "9746559316ca9062f1252aa8fa3022ff02b15a24",
+      "started_at_utc": "2026-12-11T17:15:11.318459+00:00",
+      "protocol": {
+        "path": "protocols/stage-b1-v2.json",
+        "commit": "83c4101e183c8933ddfeda891655d9d320ccfc53",
+        "sha256": "aa423edbeae45992ffecda0385c6090d79ddfea55444b5248b29752af25e33b7"
+      },
+      "input": {
+        "archive_url": "https://data.nasa.gov/docs/legacy/CMAPSSData.zip",
+        "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+        "member_sha256": {
+          "train_FD003.txt": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2",
+          "test_FD003.txt": "299babd63c8d987cef079c4a425429f33b3a34797d803bbe2ad48c29dbd0d790",
+          "RUL_FD003.txt": "df1e0566306b174a2de41c67a3e7a51877889598b78643fc3e5685259091b7cb"
+        }
+      },
+      "seeds": {
+        "model": [
+          42,
+          7,
+          19,
+          37,
+          73,
+          101,
+          123,
+          202,
+          314,
+          1729
+        ],
+        "split": 42,
+        "calibration": 942,
+        "conditions": 42,
+        "bootstrap": 6172
+      },
+      "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "logical_cpus": 8,
+        "lock_path": "requirements-lock.txt",
+        "lock_sha256": "1d7ea52a23141a216ac1c9dda9e8165e921cbcbbe2fcc318e78167e5b4730445",
+        "packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.3.2",
+          "torch": "2.2.2",
+          "xgboost": "2.0.1",
+          "threadpoolctl": "3.6.0"
+        }
+      }
+    },
+    "cohort": {
+      "development_source_engines": 100,
+      "test_engines": 100,
+      "conditions": 1,
+      "fault_modes": 2,
+      "status": "fresh"
+    },
+    "split_counts": {
+      "development": 60,
+      "validation": 20,
+      "calibration": 20
+    },
+    "per_seed_summary": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": {
+          "mean": 39.72033484249598,
+          "sample_sd": null
+        },
+        "mae_cycles": {
+          "mean": 33.19,
+          "sample_sd": null
+        },
+        "nasa_phm08_score": {
+          "mean": 24201.809305564304,
+          "sample_sd": null
+        }
+      },
+      "xgboost": {
+        "rmse_cycles": {
+          "mean": 17.336218714625566,
+          "sample_sd": 0.1979917945724485
+        },
+        "mae_cycles": {
+          "mean": 12.74044442844391,
+          "sample_sd": 0.20245099785573353
+        },
+        "nasa_phm08_score": {
+          "mean": 749.1049427845473,
+          "sample_sd": 49.20513189850266
+        }
+      },
+      "gru": {
+        "rmse_cycles": {
+          "mean": 13.78298795109701,
+          "sample_sd": 0.557381371547429
+        },
+        "mae_cycles": {
+          "mean": 10.48717305624485,
+          "sample_sd": 0.4538630671166061
+        },
+        "nasa_phm08_score": {
+          "mean": 308.03458202542026,
+          "sample_sd": 41.58410309278634
+        }
+      }
+    },
+    "ensemble_metrics": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": 39.72033484249598,
+        "mae_cycles": 33.19,
+        "nasa_phm08_score": 24201.809305564304
+      },
+      "xgboost": {
+        "rmse_cycles": 17.286917637404855,
+        "mae_cycles": 12.663860981941225,
+        "nasa_phm08_score": 741.1509609304371
+      },
+      "gru": {
+        "rmse_cycles": 13.148308169681721,
+        "mae_cycles": 9.941467901825904,
+        "nasa_phm08_score": 266.5068345279427
+      }
+    },
+    "paired_gru_minus_xgboost": {
+      "rmse_cycles": {
+        "gru_minus_xgboost": -3.553230763528552,
+        "lower": -5.996674789557246,
+        "upper": -0.9945435682362254,
+        "includes_zero": false
+      },
+      "nasa_phm08_score": {
+        "gru_minus_xgboost": -441.0703607591269,
+        "lower": -1022.2568098659029,
+        "upper": -55.08346864068791,
+        "includes_zero": false
+      }
+    },
+    "conformal_coverage_target": 0.9,
+    "intervals": {
+      "age_conditioned_baseline": {
+        "calibrated_radius_cycles": 73.5,
+        "covered": 95,
+        "total": 100,
+        "empirical_coverage": 0.95,
+        "mean_width_cycles": 143.52
+      },
+      "xgboost": {
+        "calibrated_radius_cycles": 24.607799530029297,
+        "covered": 85,
+        "total": 100,
+        "empirical_coverage": 0.85,
+        "mean_width_cycles": 47.527387087821964
+      },
+      "gru": {
+        "calibrated_radius_cycles": 25.51620025634766,
+        "covered": 94,
+        "total": 100,
+        "empirical_coverage": 0.94,
+        "mean_width_cycles": 49.18796847569943
+      }
+    },
+    "simulated_replacement": {
+      "imminent_test_engines": 14,
+      "lowest_ensemble_rmse_model": "gru",
+      "sweep": [
+        {
+          "late_to_early_ratio": 2,
+          "risk_cutoff": 0.3333333333333333,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 24,
+              "early_replacements": 14,
+              "missed_imminent": 4,
+              "cost": 22,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 19
+            },
+            "xgboost": {
+              "replace_now": 16,
+              "early_replacements": 2,
+              "missed_imminent": 0,
+              "cost": 2,
+              "cost_minus_age_baseline": -20,
+              "cost_minus_best_rmse_model": -1
+            },
+            "gru": {
+              "replace_now": 14,
+              "early_replacements": 1,
+              "missed_imminent": 1,
+              "cost": 3,
+              "cost_minus_age_baseline": -19,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 5,
+          "risk_cutoff": 0.16666666666666666,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 37,
+              "early_replacements": 25,
+              "missed_imminent": 2,
+              "cost": 35,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 29
+            },
+            "xgboost": {
+              "replace_now": 18,
+              "early_replacements": 4,
+              "missed_imminent": 0,
+              "cost": 4,
+              "cost_minus_age_baseline": -31,
+              "cost_minus_best_rmse_model": -2
+            },
+            "gru": {
+              "replace_now": 20,
+              "early_replacements": 6,
+              "missed_imminent": 0,
+              "cost": 6,
+              "cost_minus_age_baseline": -29,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 10,
+          "risk_cutoff": 0.09090909090909091,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 57,
+              "early_replacements": 43,
+              "missed_imminent": 0,
+              "cost": 43,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 35
+            },
+            "xgboost": {
+              "replace_now": 24,
+              "early_replacements": 10,
+              "missed_imminent": 0,
+              "cost": 10,
+              "cost_minus_age_baseline": -33,
+              "cost_minus_best_rmse_model": 2
+            },
+            "gru": {
+              "replace_now": 22,
+              "early_replacements": 8,
+              "missed_imminent": 0,
+              "cost": 8,
+              "cost_minus_age_baseline": -35,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        },
+        {
+          "late_to_early_ratio": 20,
+          "risk_cutoff": 0.047619047619047616,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 59,
+              "early_replacements": 45,
+              "missed_imminent": 0,
+              "cost": 45,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 28
+            },
+            "xgboost": {
+              "replace_now": 32,
+              "early_replacements": 18,
+              "missed_imminent": 0,
+              "cost": 18,
+              "cost_minus_age_baseline": -27,
+              "cost_minus_best_rmse_model": 1
+            },
+            "gru": {
+              "replace_now": 31,
+              "early_replacements": 17,
+              "missed_imminent": 0,
+              "cost": 17,
+              "cost_minus_age_baseline": -28,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        },
+        {
+          "late_to_early_ratio": 50,
+          "risk_cutoff": 0.0196078431372549,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 59,
+              "early_replacements": 45,
+              "missed_imminent": 0,
+              "cost": 45,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 28
+            },
+            "xgboost": {
+              "replace_now": 32,
+              "early_replacements": 18,
+              "missed_imminent": 0,
+              "cost": 18,
+              "cost_minus_age_baseline": -27,
+              "cost_minus_best_rmse_model": 1
+            },
+            "gru": {
+              "replace_now": 31,
+              "early_replacements": 17,
+              "missed_imminent": 0,
+              "cost": 17,
+              "cost_minus_age_baseline": -28,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        }
+      ]
+    }
+  },
+  "FD004": {
+    "provenance": {
+      "dataset": "FD004",
+      "status": "fresh",
+      "simulated_engines": true,
+      "command": [
+        "python.exe",
+        "stage_b1.py",
+        "--dataset",
+        "FD004",
+        "--output",
+        "runtime/stage-b1-2026-12-11_222721/FD004"
+      ],
+      "git_commit": "9746559316ca9062f1252aa8fa3022ff02b15a24",
+      "started_at_utc": "2026-12-11T16:58:49.036171+00:00",
+      "protocol": {
+        "path": "protocols/stage-b1-v2.json",
+        "commit": "83c4101e183c8933ddfeda891655d9d320ccfc53",
+        "sha256": "aa423edbeae45992ffecda0385c6090d79ddfea55444b5248b29752af25e33b7"
+      },
+      "input": {
+        "archive_url": "https://data.nasa.gov/docs/legacy/CMAPSSData.zip",
+        "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+        "member_sha256": {
+          "train_FD004.txt": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+          "test_FD004.txt": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+          "RUL_FD004.txt": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+        }
+      },
+      "seeds": {
+        "model": [
+          42,
+          7,
+          19,
+          37,
+          73,
+          101,
+          123,
+          202,
+          314,
+          1729
+        ],
+        "split": 42,
+        "calibration": 942,
+        "conditions": 42,
+        "bootstrap": 6172
+      },
+      "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "logical_cpus": 8,
+        "lock_path": "requirements-lock.txt",
+        "lock_sha256": "1d7ea52a23141a216ac1c9dda9e8165e921cbcbbe2fcc318e78167e5b4730445",
+        "packages": {
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.3.2",
+          "torch": "2.2.2",
+          "xgboost": "2.0.1",
+          "threadpoolctl": "3.6.0"
+        }
+      },
+      "fd004_count_amendment": {
+        "path": "protocols/stage-b1-fd004-count-amendment.json",
+        "commit": "9746559316ca9062f1252aa8fa3022ff02b15a24",
+        "sha256": "cfefdce8263bd9f5f28509273282537da561a4f43a54684b3d0b057606fea85b"
+      }
+    },
+    "cohort": {
+      "development_source_engines": 249,
+      "test_engines": 248,
+      "conditions": 6,
+      "fault_modes": 2,
+      "status": "fresh"
+    },
+    "split_counts": {
+      "development": 151,
+      "validation": 49,
+      "calibration": 49
+    },
+    "per_seed_summary": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": {
+          "mean": 50.37311390849994,
+          "sample_sd": null
+        },
+        "mae_cycles": {
+          "mean": 41.55443548387097,
+          "sample_sd": null
+        },
+        "nasa_phm08_score": {
+          "mean": 514418.7146569747,
+          "sample_sd": null
+        }
+      },
+      "xgboost": {
+        "rmse_cycles": {
+          "mean": 28.903188057813928,
+          "sample_sd": 0.04912374543616199
+        },
+        "mae_cycles": {
+          "mean": 21.191803767375887,
+          "sample_sd": 0.059757708025465824
+        },
+        "nasa_phm08_score": {
+          "mean": 6922.682638382512,
+          "sample_sd": 112.64259603912735
+        }
+      },
+      "gru": {
+        "rmse_cycles": {
+          "mean": 26.302874946285307,
+          "sample_sd": 0.26812523670234856
+        },
+        "mae_cycles": {
+          "mean": 18.44121107000016,
+          "sample_sd": 0.28303301172452794
+        },
+        "nasa_phm08_score": {
+          "mean": 5274.166856765156,
+          "sample_sd": 442.5786323232543
+        }
+      }
+    },
+    "ensemble_metrics": {
+      "age_conditioned_baseline": {
+        "rmse_cycles": 50.37311390849994,
+        "mae_cycles": 41.55443548387097,
+        "nasa_phm08_score": 514418.7146569747
+      },
+      "xgboost": {
+        "rmse_cycles": 28.876253829275342,
+        "mae_cycles": 21.161971508843763,
+        "nasa_phm08_score": 6885.08981567077
+      },
+      "gru": {
+        "rmse_cycles": 25.990623573249433,
+        "mae_cycles": 17.999592465378583,
+        "nasa_phm08_score": 5048.691707998494
+      }
+    },
+    "paired_gru_minus_xgboost": {
+      "rmse_cycles": {
+        "gru_minus_xgboost": -2.600313111528619,
+        "lower": -3.9645873805496237,
+        "upper": -1.3430962189482225,
+        "includes_zero": false
+      },
+      "nasa_phm08_score": {
+        "gru_minus_xgboost": -1648.5157816173542,
+        "lower": -3693.700315366364,
+        "upper": 548.4776507003901,
+        "includes_zero": true
+      }
+    },
+    "conformal_coverage_target": 0.9,
+    "intervals": {
+      "age_conditioned_baseline": {
+        "calibrated_radius_cycles": 65.0,
+        "covered": 196,
+        "total": 248,
+        "empirical_coverage": 0.7903225806451613,
+        "mean_width_cycles": 124.84879032258064
+      },
+      "xgboost": {
+        "calibrated_radius_cycles": 24.672700500488276,
+        "covered": 168,
+        "total": 248,
+        "empirical_coverage": 0.6774193548387096,
+        "mean_width_cycles": 47.54019291885197
+      },
+      "gru": {
+        "calibrated_radius_cycles": 26.81038894653321,
+        "covered": 188,
+        "total": 248,
+        "empirical_coverage": 0.7580645161290323,
+        "mean_width_cycles": 51.45906347783824
+      }
+    },
+    "simulated_replacement": {
+      "imminent_test_engines": 40,
+      "lowest_ensemble_rmse_model": "gru",
+      "sweep": [
+        {
+          "late_to_early_ratio": 2,
+          "risk_cutoff": 0.3333333333333333,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 43,
+              "early_replacements": 34,
+              "missed_imminent": 31,
+              "cost": 96,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 87
+            },
+            "xgboost": {
+              "replace_now": 49,
+              "early_replacements": 11,
+              "missed_imminent": 2,
+              "cost": 15,
+              "cost_minus_age_baseline": -81,
+              "cost_minus_best_rmse_model": 6
+            },
+            "gru": {
+              "replace_now": 43,
+              "early_replacements": 5,
+              "missed_imminent": 2,
+              "cost": 9,
+              "cost_minus_age_baseline": -87,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        },
+        {
+          "late_to_early_ratio": 5,
+          "risk_cutoff": 0.16666666666666666,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 70,
+              "early_replacements": 56,
+              "missed_imminent": 26,
+              "cost": 186,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 174
+            },
+            "xgboost": {
+              "replace_now": 60,
+              "early_replacements": 20,
+              "missed_imminent": 0,
+              "cost": 20,
+              "cost_minus_age_baseline": -166,
+              "cost_minus_best_rmse_model": 8
+            },
+            "gru": {
+              "replace_now": 52,
+              "early_replacements": 12,
+              "missed_imminent": 0,
+              "cost": 12,
+              "cost_minus_age_baseline": -174,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        },
+        {
+          "late_to_early_ratio": 10,
+          "risk_cutoff": 0.09090909090909091,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 123,
+              "early_replacements": 96,
+              "missed_imminent": 13,
+              "cost": 226,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 208
+            },
+            "xgboost": {
+              "replace_now": 64,
+              "early_replacements": 24,
+              "missed_imminent": 0,
+              "cost": 24,
+              "cost_minus_age_baseline": -202,
+              "cost_minus_best_rmse_model": 6
+            },
+            "gru": {
+              "replace_now": 58,
+              "early_replacements": 18,
+              "missed_imminent": 0,
+              "cost": 18,
+              "cost_minus_age_baseline": -208,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        },
+        {
+          "late_to_early_ratio": 20,
+          "risk_cutoff": 0.047619047619047616,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 133,
+              "early_replacements": 101,
+              "missed_imminent": 8,
+              "cost": 261,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 227
+            },
+            "xgboost": {
+              "replace_now": 68,
+              "early_replacements": 28,
+              "missed_imminent": 0,
+              "cost": 28,
+              "cost_minus_age_baseline": -233,
+              "cost_minus_best_rmse_model": -6
+            },
+            "gru": {
+              "replace_now": 74,
+              "early_replacements": 34,
+              "missed_imminent": 0,
+              "cost": 34,
+              "cost_minus_age_baseline": -227,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "xgboost"
+          ]
+        },
+        {
+          "late_to_early_ratio": 50,
+          "risk_cutoff": 0.0196078431372549,
+          "policies": {
+            "age_conditioned_baseline": {
+              "replace_now": 151,
+              "early_replacements": 114,
+              "missed_imminent": 3,
+              "cost": 264,
+              "cost_minus_age_baseline": 0,
+              "cost_minus_best_rmse_model": 226
+            },
+            "xgboost": {
+              "replace_now": 89,
+              "early_replacements": 49,
+              "missed_imminent": 0,
+              "cost": 49,
+              "cost_minus_age_baseline": -215,
+              "cost_minus_best_rmse_model": 11
+            },
+            "gru": {
+              "replace_now": 78,
+              "early_replacements": 38,
+              "missed_imminent": 0,
+              "cost": 38,
+              "cost_minus_age_baseline": -226,
+              "cost_minus_best_rmse_model": 0
+            }
+          },
+          "lowest_test_cost": [
+            "gru"
+          ]
+        }
+      ]
+    }
+  }
+}
