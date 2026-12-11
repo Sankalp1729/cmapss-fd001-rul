@@ -1,0 +1,56 @@
+{
+  "id": "cmapss-stage-b1-v2",
+  "frozen_on": "2026-12-11",
+  "inputs": "data-sources-stage-b1.json",
+  "datasets": {
+    "FD001": {"development_source_engines": 100, "test_engines": 100, "conditions": 1, "fault_modes": 1, "status": "retrospective"},
+    "FD002": {"development_source_engines": 260, "test_engines": 259, "conditions": 6, "fault_modes": 1, "status": "fresh"},
+    "FD003": {"development_source_engines": 100, "test_engines": 100, "conditions": 1, "fault_modes": 2, "status": "fresh"},
+    "FD004": {"development_source_engines": 248, "test_engines": 249, "conditions": 6, "fault_modes": 2, "status": "fresh"}
+  },
+  "split": {
+    "seed": 42,
+    "validation_fraction": 0.2,
+    "calibration_fraction": 0.2,
+    "assignment": "NumPy PCG64 permutes sorted official train engine IDs. The first floor(0.2*N) are checkpoint validation, the next floor(0.2*N) are calibration, and the remainder are development. Split held fixed across model seeds.",
+    "calibration_snapshot_seed": 942,
+    "calibration_snapshot": "For each calibration engine in increasing ID order, draw remaining cycles uniformly from 1 to min(125, lifetime minus 1) inclusive. Use only the prefix ending at that cutoff. The reference label at the cutoff is uncapped.",
+    "test": "One final observed window per official test engine with the original uncapped RUL. Persist calibration and all model fits before decoding the test split or its labels. Read each test once per evaluation, no selection or refitting on test."
+  },
+  "preprocessing": {
+    "window_cycles": 30,
+    "training_stride": 2,
+    "training_label_cap": 125,
+    "sensor_sd_floor": 0.00001,
+    "condition_seed": 42,
+    "condition_n_init": 10,
+    "rule": "Drop globally near-constant sensors on development only. Standardize the three settings on development and fit 6-cluster KMeans for FD002 and FD004. Fit separate sensor StandardScalers per development cluster, using a denominator of 1 for near-constant within-cluster sensors. For FD001 and FD003 fit one development sensor scaler. Assign held-out rows to frozen nearest centroids. Pad short windows by repeating the first observation."
+  },
+  "models": {
+    "seeds": [42, 7, 19, 37, 73, 101, 123, 202, 314, 1729],
+    "age_baseline": "Median development-engine lifetime among survivors at observed age, minus observed age. Return zero for ages beyond all development lifetimes.",
+    "xgboost": {"n_estimators": 300, "max_depth": 4, "learning_rate": 0.035, "min_child_weight": 8, "subsample": 0.85},
+    "xgboost_features": "Last cycle, latest normalized sensors, per-window mean, population SD and end-minus-start.",
+    "gru_epochs": 35,
+    "gru": "Original 32-unit PyTorch GRU with scaled age concatenated to the final hidden state, 24-unit ReLU head, scaled target MSE, AdamW at 0.003 and shuffled batches of 256. Choose the earliest checkpoint at minimum validation MSE over capped validation windows.",
+    "training_threads_per_model": 2,
+    "outputs": "Clip point predictions at zero. Average predictions across seeds for intervals, plots and the replacement simulation. Summarize RMSE, MAE and summed PHM08 over seeds with sample SD; the age baseline is fit once and has no between-seed SD. Also report separate metrics for the ensemble."
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 6172,
+    "confidence": 0.95,
+    "estimand": "Mean across the 10 seeds of the GRU-minus-XGBoost per-seed metric. Both arms and all seeds use the same resampled engine indices per draw. Compute RMSE and sum PHM08 anew for each seed and draw, then average the paired differences. Report percentile intervals using linear quantiles. The intervals are conditional on the fitted models and fixed split."
+  },
+  "conformal": {
+    "coverage_target": 0.9,
+    "rule": "Use one absolute ensemble residual per calibration engine. Radius is order statistic ceil((n+1)*0.9). For test interval lower endpoint use max(0, prediction minus radius). Report empirical inclusive coverage and mean interval width. Calibration snapshot censoring may differ from official test censoring."
+  },
+  "replacement": {
+    "lead_cycles": 20,
+    "early_cost": 1,
+    "primary_late_to_early_ratio": 10,
+    "late_to_early_ratios": [2, 5, 10, 20, 50],
+    "rule": "Use signed calibration residuals, actual minus predicted, to estimate imminent-failure risk as the empirical fraction of predicted RUL plus residuals at or below 20. Replace now when risk is at least 1/(1+ratio). False replacement costs 1, missed imminent failure costs ratio, correct decisions cost zero incremental units. Report comparisons against the age baseline and the lowest ensemble RMSE policy at every ratio. All costs are simulated assumptions, one snapshot per engine."
+  }
+}

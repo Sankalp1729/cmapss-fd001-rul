@@ -1,1 +1,3 @@
 /artifacts/phase3-*.json text eol=lf
+/protocols/*.json text eol=lf
+/data-sources-stage-b1.json text eol=lf
