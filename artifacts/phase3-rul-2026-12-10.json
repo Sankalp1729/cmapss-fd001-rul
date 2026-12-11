@@ -1,0 +1,81 @@
+{
+  "provenance": {
+    "command": [
+      "python.exe",
+      "-B",
+      "-u",
+      "train.py",
+      "--epochs",
+      "35",
+      "--report",
+      "artifacts/phase3-rul-2026-12-10.json"
+    ],
+    "git_commit": "94b722cd89484560f6e5f4a57dc1a3fa12cfb42e",
+    "started_at_utc": "2026-12-10T17:36:55.236451+00:00",
+    "input_files": {
+      "train_FD001.txt": {
+        "url": "https://raw.githubusercontent.com/zhmou/Turbofan-engine-RUL-prediction/master/datasets/CMAPSSData/train_FD001.txt",
+        "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
+      },
+      "test_FD001.txt": {
+        "url": "https://raw.githubusercontent.com/zhmou/Turbofan-engine-RUL-prediction/master/datasets/CMAPSSData/test_FD001.txt",
+        "sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851"
+      },
+      "RUL_FD001.txt": {
+        "url": "https://raw.githubusercontent.com/zhmou/Turbofan-engine-RUL-prediction/master/datasets/CMAPSSData/RUL_FD001.txt",
+        "sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+      }
+    },
+    "seed": 42,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "os": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.3.2",
+      "torch": "2.2.2",
+      "xgboost": "2.0.1",
+      "joblib": "1.5.3"
+    },
+    "run_directory": "artifacts/phase3-rul-run-20261210T173655.236451Z"
+  },
+  "dataset": "NASA C-MAPSS FD001 (simulated engines)",
+  "data_basis": "One final observed window per official test engine, with uncapped test RUL labels",
+  "nasa_score": {
+    "penalty": "expm1(abs(error)/scale) summed over engines",
+    "error": "predicted minus actual RUL",
+    "underpredict_scale": 13,
+    "overpredict_scale": 10
+  },
+  "development_engines": 80,
+  "validation_engines": 20,
+  "test_engines": 100,
+  "window": 30,
+  "training_label_cap": 125,
+  "sequence_epochs": 35,
+  "validation_rmse_cycles": {
+    "gru": 11.457977771435166,
+    "xgboost": 13.734160095612522
+  },
+  "official_test_set": {
+    "age_conditioned_baseline": {
+      "rmse_cycles": 35.778624903704724,
+      "mae_cycles": 28.67,
+      "nasa_phm08_score": 7713.2217952262445
+    },
+    "xgboost": {
+      "rmse_cycles": 16.251358480717624,
+      "mae_cycles": 12.20151831626892,
+      "nasa_phm08_score": 395.3063831736909
+    },
+    "gru": {
+      "rmse_cycles": 15.009968395923451,
+      "mae_cycles": 10.881355686187744,
+      "nasa_phm08_score": 374.3065203855017
+    }
+  },
+  "evidence_sha256": {
+    "test_predictions.csv": "bc4b02e164bccb3df1a21b7227768e298b4403caa21cbf2a145bf05f841a7544",
+    "nasa-penalties.csv": "8f442f1faa5a751c362ba7013931f295f4c234a0ef13a8d390fc41aea3f9e68f"
+  }
+}

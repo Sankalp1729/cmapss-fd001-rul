@@ -1,0 +1,27 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "development_engines": 80,
+  "validation_engines": 20,
+  "test_engines": 100,
+  "window": 30,
+  "training_label_cap": 125,
+  "sequence_epochs": 35,
+  "validation_rmse_cycles": {
+    "gru": 11.457977771435166,
+    "xgboost": 13.734160095612522
+  },
+  "official_test_set": {
+    "age_conditioned_baseline": {
+      "rmse_cycles": 35.778624903704724,
+      "mae_cycles": 28.67
+    },
+    "xgboost": {
+      "rmse_cycles": 16.251358480717624,
+      "mae_cycles": 12.20151831626892
+    },
+    "gru": {
+      "rmse_cycles": 15.009968395923451,
+      "mae_cycles": 10.881355686187744
+    }
+  }
+}

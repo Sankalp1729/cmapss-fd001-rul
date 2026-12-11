@@ -1,0 +1,21 @@
+name: FD001 data and training checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.2.2
+      - run: pip install -r requirements.txt
+      - run: python fetch_data.py
+      - run: python train.py --check-data
+      - run: python train.py --epochs 3
