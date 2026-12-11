@@ -1,0 +1,4 @@
+# Optional dependencies for rendering Stage B1 charts in a separate environment.
+matplotlib==3.8.2
+numpy==1.26.4
+pandas==2.2.3
