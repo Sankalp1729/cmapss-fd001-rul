@@ -41,6 +41,7 @@ from stage_b1_metrics import (
 from train import CAP, ROOT, WINDOW, nasa_penalties, save, sha256, summary, tabular, tensors, train_sequence, windows
 
 PROTOCOL = "protocols/stage-b1-v2.json"
+FD004_AMENDMENT = "protocols/stage-b1-fd004-count-amendment.json"
 MODELS = (AGE, "xgboost", "gru")
 
 
@@ -216,6 +217,15 @@ def main():
     source = json.loads(SOURCE_MANIFEST.read_bytes())
     cohort = protocol["datasets"][args.dataset]
     record = provenance(args, protocol, protocol_bytes, source, cohort)
+    if args.dataset == "FD004":
+        amendment_bytes = (ROOT / FD004_AMENDMENT).read_bytes()
+        amendment_commit = git("log", "-1", "--format=%H", "--", FD004_AMENDMENT).decode().strip()
+        if not amendment_commit or git("show", f"{amendment_commit}:{FD004_AMENDMENT}") != amendment_bytes:
+            raise ValueError("FD004 count amendment must match its committed bytes.")
+        amendment = json.loads(amendment_bytes)
+        cohort = {**cohort, **{field: amendment[field] for field in ("development_source_engines", "test_engines")}}
+        record["fd004_count_amendment"] = {"path": FD004_AMENDMENT, "commit": amendment_commit,
+                                           "sha256": hashlib.sha256(amendment_bytes).hexdigest()}
     run_evaluation(args, protocol, source, cohort, record)
 
 

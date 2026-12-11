@@ -1,0 +1,8 @@
+{
+  "scope": "FD004 source-integrity counts only",
+  "frozen_on": "2026-12-11",
+  "reason": "The NASA catalog and bundled readme transpose the FD004 train and test counts. The pinned train member contains 249 consecutive engine IDs and the external published dataset description lists 248 official test engines. Initial development preflight stopped at the mismatched training count. No FD004 model was fitted and no FD004 holdout was decoded before this correction.",
+  "reference": "https://pure.tudelft.nl/ws/portalfiles/portal/149078568/1_s2.0_S095183202300114X_main.pdf#page=3",
+  "development_source_engines": 249,
+  "test_engines": 248
+}
