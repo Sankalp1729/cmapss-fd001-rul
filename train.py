@@ -56,7 +56,8 @@ def windows(frame, sensors, scaler, final_rul=None):
     meta = []
     targets = []
     for engine, trace in frame.groupby("engine", sort=True):
-        observed = scaler.transform(trace[sensors]).astype("float32")
+        observations = trace[sensors]
+        observed = (scaler.transform(observations) if scaler is not None else observations.to_numpy()).astype("float32")
         padded = np.concatenate([np.repeat(observed[:1], WINDOW - 1, axis=0), observed])
         trajectory = np.lib.stride_tricks.sliding_window_view(padded, WINDOW, axis=0).transpose(0, 2, 1)
         cycle = trace.cycle.to_numpy()
@@ -92,14 +93,14 @@ def tensors(sequences, metadata, target):
             torch.tensor(target / CAP, dtype=torch.float32))
 
 
-def train_sequence(training, validation, epochs):
-    torch.manual_seed(SEED)
-    torch.set_num_threads(2)
+def train_sequence(training, validation, epochs, *, seed=SEED, threads=2):
+    torch.manual_seed(seed)
+    torch.set_num_threads(threads)
     model = GRU(training[0].shape[2])
     optimizer = torch.optim.AdamW(model.parameters(), lr=.003)
     loss = nn.MSELoss()
     batches = DataLoader(TensorDataset(*training), batch_size=256, shuffle=True,
-                         generator=torch.Generator().manual_seed(SEED))
+                         generator=torch.Generator().manual_seed(seed))
     best, state = float("inf"), None
     for _ in range(epochs):
         model.train()
