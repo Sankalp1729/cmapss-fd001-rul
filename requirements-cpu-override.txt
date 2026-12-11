@@ -1,0 +1,2 @@
+# The runner uses CPU tensors. Keep the PyPI Windows build at the evidence version.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.2.2%2Bcpu-cp311-cp311-linux_x86_64.whl
