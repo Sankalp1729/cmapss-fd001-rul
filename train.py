@@ -20,6 +20,8 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 from xgboost import XGBRegressor
 
+from model_artifact import write_manifest
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "artifacts"
 WINDOW = 30
@@ -201,6 +203,8 @@ def main():
     joblib.dump({"model": xgb, "scaler": scaler, "sensors": sensors, "window": WINDOW}, run / "xgboost.joblib")
     torch.save({"state_dict": gru.state_dict(), "sensors": sensors, "window": WINDOW},
                run / "gru_weights.pt")
+    write_manifest(run / "xgboost.joblib")
+    write_manifest(run / "gru_weights.pt")
     results = {"provenance": provenance, "dataset": "NASA C-MAPSS FD001 (simulated engines)",
                "data_basis": "One final observed window per official test engine, with uncapped test RUL labels",
                "nasa_score": {"penalty": "expm1(abs(error)/scale) summed over engines", "error": "predicted minus actual RUL",

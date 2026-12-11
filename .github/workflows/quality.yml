@@ -1,4 +1,4 @@
-name: FD001 data and training checks
+name: FD001 model checks
 on:
   push:
   pull_request:
@@ -6,16 +6,23 @@ on:
 permissions:
   contents: read
 jobs:
-  smoke:
-    runs-on: ubuntu-latest
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.11.9"
           cache: pip
-      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.2.2
-      - run: pip install -r requirements.txt
-      - run: python fetch_data.py
-      - run: python train.py --check-data
-      - run: python train.py --epochs 3
+          cache-dependency-path: requirements-lock.txt
+      - name: Install locked packages
+        run: python -m pip install --require-hashes -r requirements-lock.txt
+      - run: python -m pip check
+      - run: python -m ruff check .
+      - run: python -m pytest -q
+      - name: Run offline smoke check
+        run: python smoke_train.py --output runtime/stage-a-smoke
