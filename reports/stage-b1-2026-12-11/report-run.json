@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T17:22:11.809295+00:00",
+  "generated_at_utc": "2026-12-11T17:23:39.767433+00:00",
   "command": [
     "python.exe",
     "stage_b1_report.py",
@@ -12,7 +12,8 @@
     "3f304ef3065ba67aaf054a399cdccebb66ab1c30",
     "9746559316ca9062f1252aa8fa3022ff02b15a24"
   ],
-  "report_script_sha256": "814d2b9e27976aa1b57ad7a8b6d8af49020958b02410825f884e9eb938fefa05",
+  "report_script_sha256": "68712909a24889d72e9a247ef802f218a09490b45d9cc80b632161f4835f4ec6",
+  "report_script_hash_line_endings": "LF",
   "protocol_sha256": "aa423edbeae45992ffecda0385c6090d79ddfea55444b5248b29752af25e33b7",
   "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
   "platform": "Windows-10-10.0.26300-SP0",

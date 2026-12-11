@@ -1,6 +1,7 @@
 /artifacts/phase3-*.json text eol=lf
 /protocols/*.json text eol=lf
 /data-sources-stage-b1.json text eol=lf
+/stage_b1_report.py text eol=lf
 /reports/stage-b1-*/*.json text eol=lf
 /reports/stage-b1-*/*.csv text eol=lf
 /reports/stage-b1-*/*.png binary
